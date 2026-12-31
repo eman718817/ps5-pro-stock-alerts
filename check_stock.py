@@ -257,6 +257,9 @@ def check_nowinstock(max_price: float) -> list[StockResult]:
         label = strip_tags(link_match.group(2))
         if "Pro" not in label:
             continue
+        label_lower = label.lower()
+        if any(word in label_lower for word in ("refurb", "used", "pre-owned", "preowned", "open box", "open-box", "renewed")):
+            continue
 
         status_match = status_td_pattern.search(row)
         if not status_match:
